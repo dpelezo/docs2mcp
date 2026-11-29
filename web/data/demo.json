@@ -1,5 +1,5 @@
 {
- "generator": "docs2mcp 0.1.0",
+ "generator": "docs2mcp 0.1.1",
  "run": {
   "model": "claude-haiku-5-5",
   "repeats": 3,
