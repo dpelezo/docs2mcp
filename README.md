@@ -5,6 +5,7 @@ Turn messy API documentation into a curated, task-shaped [MCP](https://modelcont
 [![CI](https://github.com/dpelezo/docs2mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/dpelezo/docs2mcp/actions/workflows/ci.yml)
 ![Python 3.14](https://img.shields.io/badge/python-3.14-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+[![M8ven Verified](https://m8ven.ai/badge/mcp/dpelezo/docs2mcp?variant=verified)](https://m8ven.ai/mcp/dpelezo/docs2mcp?s=readme)
 
 > **Results (Claude Haiku, 840 runs):** on the three APIs with an official OpenAPI file, docs2mcp's task-shaped tools solved **98.3%** of tasks, against **95.0%** for tools converted from the OpenAPI file and **90.0%** for FastMCP's `from_openapi`, with **22% fewer tokens** than the conversion. Across all six APIs they were level with docs2mcp's own one-tool-per-endpoint design. [Details and limits](evals/agent/README.md#results-2026-11-25-claude-haiku-5-5).
 >
