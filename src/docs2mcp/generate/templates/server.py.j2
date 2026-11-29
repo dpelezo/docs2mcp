@@ -15,6 +15,7 @@ from urllib.parse import quote
 import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 BASE_URL = {{ base_url | py }}

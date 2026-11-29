@@ -15,6 +15,7 @@ from urllib.parse import quote
 import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 BASE_URL = "https://pokeapi.co/api/v2"
@@ -1411,6 +1412,12 @@ def _measure(node: Any, path: str, found: list[tuple[int, Any, Any, str]]) -> in
 @mcp.tool(
     name="get_berry",
     description="Returns a berry by its ID or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_berry(
     id_or_name: str = Field(
@@ -1428,6 +1435,12 @@ def get_berry(
 @mcp.tool(
     name="get_berry_firmness",
     description="Returns a berry firmness level by its ID or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_berry_firmness(
     id_or_name: str = Field(
@@ -1445,6 +1458,12 @@ def get_berry_firmness(
 @mcp.tool(
     name="get_berry_flavor",
     description="Returns a berry flavor by its ID or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_berry_flavor(
     id_or_name: str = Field(
@@ -1462,6 +1481,12 @@ def get_berry_flavor(
 @mcp.tool(
     name="get_contest_type",
     description="Returns a contest type by its ID or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_contest_type(
     id_or_name: str = Field(
@@ -1479,6 +1504,12 @@ def get_contest_type(
 @mcp.tool(
     name="get_contest_effect",
     description="Returns a contest effect by its ID.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_contest_effect(
     id: int = Field(
@@ -1496,6 +1527,12 @@ def get_contest_effect(
 @mcp.tool(
     name="get_super_contest_effect",
     description="Returns a super contest effect by its ID.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_super_contest_effect(
     id: int = Field(
@@ -1513,6 +1550,12 @@ def get_super_contest_effect(
 @mcp.tool(
     name="get_currency",
     description="Returns a currency by its ID or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_currency(
     id_or_name: str = Field(
@@ -1530,6 +1573,12 @@ def get_currency(
 @mcp.tool(
     name="get_encounter_method",
     description="Returns an encounter method by its ID or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_encounter_method(
     id_or_name: str = Field(
@@ -1547,6 +1596,12 @@ def get_encounter_method(
 @mcp.tool(
     name="get_encounter_condition",
     description="Returns an encounter condition by its ID or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_encounter_condition(
     id_or_name: str = Field(
@@ -1564,6 +1619,12 @@ def get_encounter_condition(
 @mcp.tool(
     name="get_encounter_condition_value",
     description="Returns an encounter condition value by its ID or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_encounter_condition_value(
     id_or_name: str = Field(
@@ -1583,6 +1644,12 @@ def get_encounter_condition_value(
     description=(
         "Returns an evolution chain, a family tree of a Pokémon line with evolution conditions."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_evolution_chain(
     id: int = Field(
@@ -1600,6 +1667,12 @@ def get_evolution_chain(
 @mcp.tool(
     name="get_evolution_trigger",
     description="Returns an evolution trigger, the event or condition that causes evolution.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_evolution_trigger(
     id_or_name: str = Field(
@@ -1618,6 +1691,12 @@ def get_evolution_trigger(
     name="get_evolution_variable",
     description=(
         "Returns an evolution variable used in form-branching evolution condition expressions."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def get_evolution_variable(
@@ -1639,6 +1718,12 @@ def get_evolution_variable(
         "Returns a generation, a grouping of Pokémon games with the Pokémon, moves and types it "
         "introduced."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_generation(
     id_or_name: str = Field(
@@ -1656,6 +1741,12 @@ def get_generation(
 @mcp.tool(
     name="get_pokedex",
     description="Returns a Pokédex, a catalogue of the Pokémon in a given region.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_pokedex(
     id_or_name: str = Field(
@@ -1673,6 +1764,12 @@ def get_pokedex(
 @mcp.tool(
     name="get_version",
     description="Returns a version of the games, such as Red, Blue or Yellow.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_version(
     id_or_name: str = Field(
@@ -1690,6 +1787,12 @@ def get_version(
 @mcp.tool(
     name="get_version_group",
     description="Returns a version group, which categorises highly similar versions of the games.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_version_group(
     id_or_name: str = Field(
@@ -1709,6 +1812,12 @@ def get_version_group(
     description=(
         "Returns an item by id or name. An item is an object in the games that the player can pick "
         "up, keep in the bag and use."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def get_item(
@@ -1730,6 +1839,12 @@ def get_item(
         "Returns an item attribute by id or name. Item attributes define particular aspects of "
         "items, such as usable in battle or consumable."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_item_attribute(
     id_or_name: str = Field(
@@ -1749,6 +1864,12 @@ def get_item_attribute(
     description=(
         "Returns an item category by id or name. Item categories determine where items are placed "
         "in the player's bag."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def get_item_category(
@@ -1770,6 +1891,12 @@ def get_item_category(
         "Returns an item fling effect by id or name. The various effects of the move Fling when "
         "used with different items."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_item_fling_effect(
     id_or_name: str = Field(
@@ -1789,6 +1916,12 @@ def get_item_fling_effect(
     description=(
         "Returns item prices by id or name. Purchase and sell prices of items across version "
         "groups and currencies."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def get_item_price(
@@ -1810,6 +1943,12 @@ def get_item_price(
         "Returns an item pocket by id or name. Pockets within the player's bag used for storing "
         "items by category."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_item_pocket(
     id_or_name: str = Field(
@@ -1829,6 +1968,12 @@ def get_item_pocket(
     description=(
         "Returns a location by id or name. Locations that can be visited within the games, such as "
         "cities or routes."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def get_location(
@@ -1850,6 +1995,12 @@ def get_location(
         "Returns a location area by id or name. Location areas are sections of locations, each "
         "with its own set of Pokémon encounters."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_location_area(
     id_or_name: str = Field(
@@ -1869,6 +2020,12 @@ def get_location_area(
     description=(
         "Returns a Pal Park area by id or name. Areas used for grouping Pokémon encounters in Pal "
         "Park."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def get_pal_park_area(
@@ -1890,6 +2047,12 @@ def get_pal_park_area(
         "Returns a region by id or name. An organized area of the Pokémon world, usually differing "
         "by the Pokémon species found in it."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_region(
     id_or_name: str = Field(
@@ -1910,6 +2073,12 @@ def get_region(
         "Returns a machine by id. Machines represent items that teach moves to Pokémon, such as "
         "TMs and HMs."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_machine(
     id: int = Field(
@@ -1927,6 +2096,12 @@ def get_machine(
 @mcp.tool(
     name="get_move",
     description="Returns a move by id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_move(
     id_or_name: str = Field(
@@ -1944,6 +2119,12 @@ def get_move(
 @mcp.tool(
     name="get_move_ailment",
     description="Returns a move ailment by id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_move_ailment(
     id_or_name: str = Field(
@@ -1961,6 +2142,12 @@ def get_move_ailment(
 @mcp.tool(
     name="get_move_battle_style",
     description="Returns a move battle style by id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_move_battle_style(
     id_or_name: str = Field(
@@ -1978,6 +2165,12 @@ def get_move_battle_style(
 @mcp.tool(
     name="get_move_category",
     description="Returns a move category by id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_move_category(
     id_or_name: str = Field(
@@ -1995,6 +2188,12 @@ def get_move_category(
 @mcp.tool(
     name="get_move_damage_class",
     description="Returns a move damage class by id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_move_damage_class(
     id_or_name: str = Field(
@@ -2012,6 +2211,12 @@ def get_move_damage_class(
 @mcp.tool(
     name="get_move_learn_method",
     description="Returns a move learn method by id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_move_learn_method(
     id_or_name: str = Field(
@@ -2029,6 +2234,12 @@ def get_move_learn_method(
 @mcp.tool(
     name="get_move_target",
     description="Returns a move target by id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_move_target(
     id_or_name: str = Field(
@@ -2046,6 +2257,12 @@ def get_move_target(
 @mcp.tool(
     name="get_ability",
     description="Returns an ability by id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_ability(
     id_or_name: str = Field(
@@ -2063,6 +2280,12 @@ def get_ability(
 @mcp.tool(
     name="get_characteristic",
     description="Returns a characteristic by id.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_characteristic(
     id: int = Field(
@@ -2080,6 +2303,12 @@ def get_characteristic(
 @mcp.tool(
     name="get_egg_group",
     description="Returns an egg group by its id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_egg_group(
     id_or_name: str = Field(
@@ -2097,6 +2326,12 @@ def get_egg_group(
 @mcp.tool(
     name="get_gender",
     description="Returns a gender by its id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_gender(
     id_or_name: str = Field(
@@ -2114,6 +2349,12 @@ def get_gender(
 @mcp.tool(
     name="get_growth_rate",
     description="Returns a growth rate by its id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_growth_rate(
     id_or_name: str = Field(
@@ -2131,6 +2372,12 @@ def get_growth_rate(
 @mcp.tool(
     name="get_nature",
     description="Returns a nature by its id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_nature(
     id_or_name: str = Field(
@@ -2148,6 +2395,12 @@ def get_nature(
 @mcp.tool(
     name="get_pokeathlon_stat",
     description="Returns a Pokeathlon stat by its id or name.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_pokeathlon_stat(
     id_or_name: str = Field(
@@ -2168,6 +2421,12 @@ def get_pokeathlon_stat(
         "Returns a Pokémon by its id or name. The chunk gives the endpoint and path only; no "
         "response fields are documented here."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_pokemon(
     id_or_name: str = Field(
@@ -2185,6 +2444,12 @@ def get_pokemon(
 @mcp.tool(
     name="get_pokemon_location_areas",
     description="Lists the location areas where a Pokémon can be encountered.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_pokemon_location_areas(
     id_or_name: str = Field(
@@ -2202,6 +2467,12 @@ def get_pokemon_location_areas(
 @mcp.tool(
     name="get_pokemon_color",
     description="Returns a Pokémon color used for sorting in a Pokédex.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_pokemon_color(
     id_or_name: str = Field(
@@ -2219,6 +2490,12 @@ def get_pokemon_color(
 @mcp.tool(
     name="get_pokemon_form",
     description="Returns a Pokémon form, a cosmetic variation of a Pokémon.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_pokemon_form(
     id_or_name: str = Field(
@@ -2236,6 +2513,12 @@ def get_pokemon_form(
 @mcp.tool(
     name="get_pokemon_habitat",
     description="Returns a Pokémon habitat, the terrain or area where Pokémon are found.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_pokemon_habitat(
     id_or_name: str = Field(
@@ -2253,6 +2536,12 @@ def get_pokemon_habitat(
 @mcp.tool(
     name="get_pokemon_shape",
     description="Returns a Pokémon shape used for sorting Pokémon in a Pokédex.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_pokemon_shape(
     id_or_name: str = Field(
@@ -2270,6 +2559,12 @@ def get_pokemon_shape(
 @mcp.tool(
     name="get_pokemon_species",
     description="Returns a Pokémon species, the basis for one or more Pokémon varieties.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_pokemon_species(
     id_or_name: str = Field(
@@ -2288,6 +2583,12 @@ def get_pokemon_species(
     name="get_stat",
     description=(
         "Returns a battle stat such as attack, with its affecting moves, natures and items."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def get_stat(
@@ -2309,6 +2610,12 @@ def get_stat(
         "Get a Pokémon type and its damage relations by id or name. Each type lists which types it "
         "is super effective against, not very effective against, or ineffective against."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_type(
     id_or_name: str = Field(
@@ -2328,6 +2635,12 @@ def get_type(
     description=(
         "Get a translation language by id or name. Languages are used for translations of API "
         "resource information."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def get_language(
@@ -2349,6 +2662,12 @@ def get_language(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (berry). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_berry(
@@ -2378,6 +2697,12 @@ def list_named_resources_berry(
         "or name is given (berry-firmness). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_berry_firmness(
     limit: int | None = Field(
@@ -2405,6 +2730,12 @@ def list_named_resources_berry_firmness(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (berry-flavor). Each page holds up to 20 resources by default. Use limit "
         "and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_berry_flavor(
@@ -2434,6 +2765,12 @@ def list_named_resources_berry_flavor(
         "or name is given (contest-type). Each page holds up to 20 resources by default. Use limit "
         "and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_contest_type(
     limit: int | None = Field(
@@ -2461,6 +2798,12 @@ def list_named_resources_contest_type(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (contest-effect). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_contest_effect(
@@ -2490,6 +2833,12 @@ def list_named_resources_contest_effect(
         "or name is given (super-contest-effect). Each page holds up to 20 resources by default. "
         "Use limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_super_contest_effect(
     limit: int | None = Field(
@@ -2517,6 +2866,12 @@ def list_named_resources_super_contest_effect(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (currency). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_currency(
@@ -2546,6 +2901,12 @@ def list_named_resources_currency(
         "or name is given (encounter-method). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_encounter_method(
     limit: int | None = Field(
@@ -2573,6 +2934,12 @@ def list_named_resources_encounter_method(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (encounter-condition). Each page holds up to 20 resources by default. "
         "Use limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_encounter_condition(
@@ -2602,6 +2969,12 @@ def list_named_resources_encounter_condition(
         "or name is given (encounter-condition-value). Each page holds up to 20 resources by "
         "default. Use limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_encounter_condition_value(
     limit: int | None = Field(
@@ -2629,6 +3002,12 @@ def list_named_resources_encounter_condition_value(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (evolution-chain). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_evolution_chain(
@@ -2658,6 +3037,12 @@ def list_named_resources_evolution_chain(
         "or name is given (evolution-trigger). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_evolution_trigger(
     limit: int | None = Field(
@@ -2685,6 +3070,12 @@ def list_named_resources_evolution_trigger(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (evolution-variable). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_evolution_variable(
@@ -2714,6 +3105,12 @@ def list_named_resources_evolution_variable(
         "or name is given (generation). Each page holds up to 20 resources by default. Use limit "
         "and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_generation(
     limit: int | None = Field(
@@ -2741,6 +3138,12 @@ def list_named_resources_generation(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (pokedex). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_pokedex(
@@ -2770,6 +3173,12 @@ def list_named_resources_pokedex(
         "or name is given (version). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_version(
     limit: int | None = Field(
@@ -2797,6 +3206,12 @@ def list_named_resources_version(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (version-group). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_version_group(
@@ -2826,6 +3241,12 @@ def list_named_resources_version_group(
         "or name is given (item). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_item(
     limit: int | None = Field(
@@ -2853,6 +3274,12 @@ def list_named_resources_item(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (item-attribute). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_item_attribute(
@@ -2882,6 +3309,12 @@ def list_named_resources_item_attribute(
         "or name is given (item-category). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_item_category(
     limit: int | None = Field(
@@ -2909,6 +3342,12 @@ def list_named_resources_item_category(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (item-fling-effect). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_item_fling_effect(
@@ -2938,6 +3377,12 @@ def list_named_resources_item_fling_effect(
         "or name is given (item-price). Each page holds up to 20 resources by default. Use limit "
         "and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_item_price(
     limit: int | None = Field(
@@ -2965,6 +3410,12 @@ def list_named_resources_item_price(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (item-pocket). Each page holds up to 20 resources by default. Use limit "
         "and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_item_pocket(
@@ -2994,6 +3445,12 @@ def list_named_resources_item_pocket(
         "or name is given (location). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_location(
     limit: int | None = Field(
@@ -3021,6 +3478,12 @@ def list_named_resources_location(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (location-area). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_location_area(
@@ -3050,6 +3513,12 @@ def list_named_resources_location_area(
         "or name is given (pal-park-area). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_pal_park_area(
     limit: int | None = Field(
@@ -3077,6 +3546,12 @@ def list_named_resources_pal_park_area(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (region). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_region(
@@ -3106,6 +3581,12 @@ def list_named_resources_region(
         "or name is given (machine). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_machine(
     limit: int | None = Field(
@@ -3133,6 +3614,12 @@ def list_named_resources_machine(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (move). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_move(
@@ -3162,6 +3649,12 @@ def list_named_resources_move(
         "or name is given (move-ailment). Each page holds up to 20 resources by default. Use limit "
         "and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_move_ailment(
     limit: int | None = Field(
@@ -3189,6 +3682,12 @@ def list_named_resources_move_ailment(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (move-battle-style). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_move_battle_style(
@@ -3218,6 +3717,12 @@ def list_named_resources_move_battle_style(
         "or name is given (move-category). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_move_category(
     limit: int | None = Field(
@@ -3245,6 +3750,12 @@ def list_named_resources_move_category(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (move-damage-class). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_move_damage_class(
@@ -3274,6 +3785,12 @@ def list_named_resources_move_damage_class(
         "or name is given (move-learn-method). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_move_learn_method(
     limit: int | None = Field(
@@ -3301,6 +3818,12 @@ def list_named_resources_move_learn_method(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (move-target). Each page holds up to 20 resources by default. Use limit "
         "and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_move_target(
@@ -3330,6 +3853,12 @@ def list_named_resources_move_target(
         "or name is given (ability). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_ability(
     limit: int | None = Field(
@@ -3357,6 +3886,12 @@ def list_named_resources_ability(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (characteristic). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_characteristic(
@@ -3386,6 +3921,12 @@ def list_named_resources_characteristic(
         "or name is given (egg-group). Each page holds up to 20 resources by default. Use limit "
         "and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_egg_group(
     limit: int | None = Field(
@@ -3413,6 +3954,12 @@ def list_named_resources_egg_group(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (gender). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_gender(
@@ -3442,6 +3989,12 @@ def list_named_resources_gender(
         "or name is given (growth-rate). Each page holds up to 20 resources by default. Use limit "
         "and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_growth_rate(
     limit: int | None = Field(
@@ -3469,6 +4022,12 @@ def list_named_resources_growth_rate(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (nature). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_nature(
@@ -3498,6 +4057,12 @@ def list_named_resources_nature(
         "or name is given (pokeathlon-stat). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_pokeathlon_stat(
     limit: int | None = Field(
@@ -3525,6 +4090,12 @@ def list_named_resources_pokeathlon_stat(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (pokemon). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_pokemon(
@@ -3554,6 +4125,12 @@ def list_named_resources_pokemon(
         "or name is given (pokemon-color). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_pokemon_color(
     limit: int | None = Field(
@@ -3581,6 +4158,12 @@ def list_named_resources_pokemon_color(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (pokemon-form). Each page holds up to 20 resources by default. Use limit "
         "and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_pokemon_form(
@@ -3610,6 +4193,12 @@ def list_named_resources_pokemon_form(
         "or name is given (pokemon-habitat). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_pokemon_habitat(
     limit: int | None = Field(
@@ -3637,6 +4226,12 @@ def list_named_resources_pokemon_habitat(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (pokemon-shape). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_pokemon_shape(
@@ -3666,6 +4261,12 @@ def list_named_resources_pokemon_shape(
         "or name is given (pokemon-species). Each page holds up to 20 resources by default. Use "
         "limit and offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_pokemon_species(
     limit: int | None = Field(
@@ -3693,6 +4294,12 @@ def list_named_resources_pokemon_species(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (stat). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_stat(
@@ -3722,6 +4329,12 @@ def list_named_resources_stat(
         "or name is given (type). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_named_resources_type(
     limit: int | None = Field(
@@ -3749,6 +4362,12 @@ def list_named_resources_type(
         "Returns a paginated list of available resources for any API endpoint when no resource ID "
         "or name is given (language). Each page holds up to 20 resources by default. Use limit and "
         "offset query parameters to page through results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def list_named_resources_language(

@@ -15,6 +15,7 @@ from urllib.parse import quote
 import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 BASE_URL = "https://api.frankfurter.dev/v2"
@@ -349,6 +350,12 @@ def _measure(node: Any, path: str, found: list[tuple[int, Any, Any, str]]) -> in
         "Fetch the latest exchange rates, optionally for a date or time series. Use from and to "
         "for a time series, and group to downsample it."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_rates(
     base: str | None = Field(
@@ -402,6 +409,12 @@ def get_rates(
 @mcp.tool(
     name="get_rate",
     description="Get the rate for a single currency pair. Optionally add date or providers.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_rate(
     base: str = Field(
@@ -433,6 +446,12 @@ def get_rate(
 @mcp.tool(
     name="get_currencies",
     description="Get available currencies with provider coverage.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_currencies(
     scope: GetCurrenciesScope | None = Field(
@@ -451,6 +470,12 @@ def get_currencies(
 @mcp.tool(
     name="get_currency",
     description="Get details and provider coverage for a single currency.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_currency(
     code: str = Field(
@@ -468,6 +493,12 @@ def get_currency(
 @mcp.tool(
     name="list_providers",
     description="List the providers behind the API.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def list_providers() -> str:
     return call("list_providers", {})
@@ -476,6 +507,12 @@ def list_providers() -> str:
 @mcp.tool(
     name="get_provider",
     description="Get details for a single provider and its datasets.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_provider(
     key: str = Field(
@@ -495,6 +532,12 @@ def get_provider(
     description=(
         "Query rates directly from a specific provider. Combine with date, date ranges (from and "
         "to), or grouping."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def get_provider_rates(
@@ -553,6 +596,12 @@ def get_provider_rates(
 @mcp.tool(
     name="get_provider_rate",
     description="Fetch a single currency pair from a specific provider.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_provider_rate(
     key: str = Field(

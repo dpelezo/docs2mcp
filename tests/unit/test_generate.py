@@ -22,8 +22,8 @@ from mcp import Client
 from docs2mcp.cli import main
 from docs2mcp.design import Route, Tool, ToolParameter, ToolSet, direct_design, set_approval
 from docs2mcp.generate import NothingToGenerateError, generate, plan_generation
-from docs2mcp.generate.render import python_type, slug
-from docs2mcp.spec import ApiSpec, AuthScheme, AuthType, ParamType
+from docs2mcp.generate.render import hints, python_type, slug
+from docs2mcp.spec import ApiSpec, AuthScheme, AuthType, HttpMethod, ParamType
 from tests.unit.test_design import SPEC, arg
 
 ROOT = Path(__file__).parents[2]
@@ -630,3 +630,87 @@ def test_generate_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) ->
     tools.write_text('{"api": "x"}')
     assert main(["generate", str(tools), "--spec", str(spec), "--out", str(out)]) == 1
     assert "is not a valid tools.json" in capsys.readouterr().err
+
+
+# ── Tool annotations (M8ven finding: every hint explicit) ────────────────
+
+
+@pytest.mark.parametrize(
+    ("methods", "read_only", "destructive", "idempotent"),
+    [
+        ([HttpMethod.GET], True, False, True),
+        ([HttpMethod.GET, HttpMethod.GET], True, False, True),
+        ([HttpMethod.GET, HttpMethod.POST], False, True, False),
+        ([HttpMethod.POST], False, True, False),
+        ([HttpMethod.PUT], False, True, True),
+        ([HttpMethod.DELETE], False, True, True),
+        ([HttpMethod.GET, HttpMethod.PUT, HttpMethod.DELETE], False, True, True),
+        ([HttpMethod.PATCH], False, True, False),
+    ],
+)
+def test_hints_follow_the_http_methods(
+    methods: list[HttpMethod], read_only: bool, destructive: bool, idempotent: bool
+) -> None:
+    h = hints(methods)
+    assert (h.read_only, h.destructive, h.idempotent, h.open_world) == (
+        read_only,
+        destructive,
+        idempotent,
+        True,
+    )
+
+
+def test_no_routes_is_never_called_read_only() -> None:
+    h = hints([])
+    assert not h.read_only
+    assert h.destructive
+    assert not h.idempotent
+
+
+def test_every_listed_tool_carries_all_four_hints(pokemon_server: ModuleType) -> None:
+    listed, _ = run(pokemon_server, [])
+    assert listed
+    for tool in listed:
+        a = tool.annotations
+        assert a is not None, tool.name
+        assert (a.read_only_hint, a.destructive_hint, a.idempotent_hint, a.open_world_hint) == (
+            True,
+            False,
+            True,
+            True,
+        ), tool.name
+
+
+def test_a_tool_that_writes_is_listed_as_destructive(
+    server_module: Callable[[ToolSet, ApiSpec], ModuleType],
+) -> None:
+    """A POST route makes the tool non-read-only, destructive and not idempotent."""
+    writing = ApiSpec.model_validate(
+        {
+            "name": "PokéAPI",
+            "base_url": "https://pokeapi.co/api/v2",
+            "endpoints": [
+                {
+                    "id": "make_berry",
+                    "method": "POST",
+                    "path": "/berry",
+                    "summary": "Create a berry.",
+                }
+            ],
+        }
+    )
+    tool = Tool(
+        name="make_berry",
+        description="Create a berry.",
+        routes=[Route(endpoint="make_berry")],
+        approved=True,
+    )
+    module = server_module(toolset(tool), writing)
+    listed, _ = run(module, [])
+    a = next(t for t in listed if t.name == "make_berry").annotations
+    assert (a.read_only_hint, a.destructive_hint, a.idempotent_hint, a.open_world_hint) == (
+        False,
+        True,
+        False,
+        True,
+    )
