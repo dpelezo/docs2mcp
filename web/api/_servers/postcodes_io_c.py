@@ -15,6 +15,7 @@ from urllib.parse import quote
 import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 BASE_URL = "https://api.postcodes.io"
@@ -406,6 +407,12 @@ def _measure(node: Any, path: str, found: list[tuple[int, Any, Any, str]]) -> in
         "terminated_postcode_lookup for those. To look up several postcodes at once, use "
         "bulk_postcodes."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def postcode_lookup(
     postcode: str = Field(
@@ -427,6 +434,12 @@ def postcode_lookup(
         "100 longitude and latitude pairs in one request. Send postcodes for lookups or "
         "geolocations for nearest searches. Postcodes not found return a null result. Geolocation "
         "objects may override limit, radius, widesearch and filter."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=True,
+        idempotent_hint=False,
+        open_world_hint=True,
     ),
 )
 def bulk_postcodes(
@@ -484,6 +497,12 @@ def bulk_postcodes(
         "to find postcodes nearest to a given postcode. Pass postcode to get the nearest postcodes "
         "to it, ordered by distance. Nearest searches return a distance field in metres. Use "
         "postcode_lookup when the full postcode is known."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def postcode_search(
@@ -545,6 +564,12 @@ def postcode_search(
         "Returns a list of UK postcodes matching a partial postcode. Use it when only part of a "
         "postcode is known; use postcode_lookup for a full postcode."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def postcode_autocomplete(
     partial_postcode: str = Field(
@@ -571,6 +596,12 @@ def postcode_autocomplete(
         "Returns a random UK postcode with all its available data. Pass outcode to restrict the "
         "result to one outward code; an invalid outcode returns null."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def random_postcode(
     outcode: str | None = Field(
@@ -591,6 +622,12 @@ def random_postcode(
     description=(
         "Returns information about a UK postcode that is no longer in use. Case and spacing do not "
         "matter. Returns 404 if the terminated postcode is not found."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def terminated_postcode_lookup(
@@ -613,6 +650,12 @@ def terminated_postcode_lookup(
         "spacing do not matter. A 404 with a specific message means the postcode exists in ONSPD "
         "only and not in the SPD."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def scottish_postcode_lookup(
     postcode: str = Field(
@@ -633,6 +676,12 @@ def scottish_postcode_lookup(
         "Returns detailed information for one UK outward code. Matching is case-insensitive; "
         "returns 404 if the outward code is not found. To find outward codes near a point or "
         "another outward code, use nearest_outcodes."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def outcode_lookup(
@@ -655,6 +704,12 @@ def outcode_lookup(
         "ordered by proximity. Pass lon and lat for a coordinate search, or outcode to search from "
         "an outward code (404 if it is not found). Coordinate search results have the same shape "
         "as outcode_lookup results."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def nearest_outcodes(
@@ -701,6 +756,12 @@ def nearest_outcodes(
         "Returns detailed information for one GB place by its OSGB code. Returns 404 if the place "
         "is not found. To find places by name, use place_search."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def place_lookup(
     code: str = Field(
@@ -721,6 +782,12 @@ def place_lookup(
         "Searches GB places by name. Matches primary and secondary names case-insensitively, "
         "falling back to prefix matching when there is no full-text hit. Returns an empty array or "
         "up to 100 places."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def place_search(
@@ -746,6 +813,12 @@ def place_search(
     name="random_place",
     description=(
         "Returns a random GB place with all available data for that place. Takes no arguments."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def random_place() -> str:

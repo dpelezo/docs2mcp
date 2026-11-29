@@ -2,6 +2,12 @@
 
 All notable changes to docs2mcp are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Generated tools carry all four MCP tool annotations, set explicitly from the HTTP methods their routes use: read-only when every route is a GET, destructive otherwise (the spec's default for tools that write), idempotent for GET, PUT and DELETE, and open-world always. The M8ven Trust Index flagged them as missing.
+
 ## [0.1.0] - 2026-11-25
 
 The first release, published on PyPI as `docs2mcp-cli`.

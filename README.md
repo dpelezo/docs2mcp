@@ -121,6 +121,8 @@ uv run python scripts/try_server.py servers/frankfurter exchange_rates '{"base":
 
 `generate` writes one `server.py`, built on the official MCP Python SDK (`MCPServer`). It has one typed function per approved tool. Each call picks the route that takes the most of the arguments given, and names any it cannot take. It makes one request with httpx, following redirects on the API's own host, and returns the JSON within 20,000 characters. A longer response first loses the second half of its biggest lists and nested objects, again and again, so fields that come after a long list still show. Only then is it cut. A note says what was left out. HTTP and network errors come back as tool errors.
 
+Each tool also carries all four MCP tool annotations, written out explicitly and set from its HTTP methods: read-only when every route is a GET, destructive when any route writes (the docs rarely say whether a POST adds or overwrites, so a write is assumed destructive), idempotent for GET, PUT and DELETE, and open-world because every tool calls an external API. Clients can then tell which tools are safe to call without asking.
+
 Next to the server are a `pyproject.toml`, a README listing every skipped tool, excluded endpoint and unreachable endpoint with its reason, and `generation_report.json`. `scripts/try_server.py` starts a server, lists its tools and makes one real call. CI also runs every generated server through Ruff and strict Pyright, and runs the official MCP conformance suite against one of them (`just conformance`). The scenarios that don't apply to a tools-only server are listed in [`evals/conformance/baseline.yml`](evals/conformance/baseline.yml).
 
 ### Score an extraction

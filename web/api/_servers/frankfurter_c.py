@@ -15,6 +15,7 @@ from urllib.parse import quote
 import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 BASE_URL = "https://api.frankfurter.dev/v2"
@@ -353,6 +354,12 @@ def _measure(node: Any, path: str, found: list[tuple[int, Any, Any, str]]) -> in
         "and quote together to get a single currency pair; omit quote to get rates for quotes or "
         "all currencies."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def exchange_rates(
     base: str | None = Field(
@@ -417,6 +424,12 @@ def exchange_rates(
         "rates. Returns a single pair when base and quote are given, otherwise rates for quotes or "
         "all currencies, for one date or a time series between from and to. Use providers, group "
         "or expand as described for exchange_rates."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def provider_exchange_rates(
@@ -486,6 +499,12 @@ def provider_exchange_rates(
         "currency. Without code, lists available currencies with provider coverage; set scope to "
         "all to include legacy currencies."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def currencies(
     code: str | None = Field(
@@ -514,6 +533,12 @@ def currencies(
         "Get information about the providers behind the API. Without provider, lists all "
         "providers. With provider, returns details and datasets for one provider, such as ecb. Use "
         "the returned keys with provider_exchange_rates."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def providers(

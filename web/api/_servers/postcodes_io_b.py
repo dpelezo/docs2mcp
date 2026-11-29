@@ -15,6 +15,7 @@ from urllib.parse import quote
 import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 BASE_URL = "https://api.postcodes.io"
@@ -403,6 +404,12 @@ def _measure(node: Any, path: str, found: list[tuple[int, Any, Any, str]]) -> in
         "Retrieve detailed information about a UK postcode. Returns 404 if the postcode is not "
         "found; a terminated postcode's 404 response includes a terminated property."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def lookup_postcode(
     postcode: str = Field(
@@ -425,6 +432,12 @@ def lookup_postcode(
         "Find the nearest postcodes for up to 100 coordinate pairs in one request. Each "
         "geolocation object takes longitude and latitude, and may override limit, radius, "
         "widesearch and filter."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=True,
+        idempotent_hint=False,
+        open_world_hint=True,
     ),
 )
 def bulk_lookup_postcodes(
@@ -475,6 +488,12 @@ def bulk_lookup_postcodes(
         "Search for postcodes matching a query string. Also: Find the nearest postcodes to a "
         "longitude and latitude pair. Each result includes a distance field in metres from the "
         "given coordinates."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def query_postcodes(
@@ -533,6 +552,12 @@ def query_postcodes(
         "Find postcodes nearest to a given postcode, ordered by distance. Each result includes a "
         "distance field in metres. Returns 404 if the input postcode is not found."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_nearest_postcodes(
     postcode: str = Field(
@@ -562,6 +587,12 @@ def get_nearest_postcodes(
 @mcp.tool(
     name="autocomplete_postcode",
     description="Return a list of postcodes matching a partial postcode.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def autocomplete_postcode(
     postcode: str = Field(
@@ -588,6 +619,12 @@ def autocomplete_postcode(
         "Returns a random postcode with all its available data. Optionally filter by outcode; an "
         "invalid outcode returns null."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_random_postcode(
     outcode: str | None = Field(
@@ -609,6 +646,12 @@ def get_random_postcode(
         "Returns detailed information about a UK outward code. Matching is case-insensitive. "
         "Returns 404 if the outward code is not found."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def lookup_outcode(
     outcode: str = Field(
@@ -628,6 +671,12 @@ def lookup_outcode(
     description=(
         "Returns the nearest outcodes to a longitude and latitude, ordered by proximity. Each "
         "result has the same shape as an outcode lookup."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def reverse_geocode_outcodes(
@@ -665,6 +714,12 @@ def reverse_geocode_outcodes(
         "Returns the outcodes nearest to the given outcode, ordered by proximity. Returns 404 if "
         "the input outcode is not found."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def find_nearest_outcodes(
     outcode: str = Field(
@@ -697,6 +752,12 @@ def find_nearest_outcodes(
         "Retrieves detailed information about a GB place by its OSGB code. Returns 404 if the "
         "place is not found."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def lookup_place(
     code: str = Field(
@@ -717,6 +778,12 @@ def lookup_place(
         "Searches for places whose names match a query string. Full-text matches primary and "
         "secondary names case-insensitively, falling back to prefix matching when there is no "
         "full-text hit. Returns an empty array or up to 100 places."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def query_places(
@@ -746,6 +813,12 @@ def query_places(
 @mcp.tool(
     name="get_random_place",
     description="Returns a random place with all available data for that place.",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def get_random_place() -> str:
     return call("get_random_place", {})
@@ -757,6 +830,12 @@ def get_random_place() -> str:
         "Retrieves information about a UK postcode that is no longer in use. Matches inputs "
         "regardless of case or spacing, e.g. E1W 1UU or e1w1uu. Returns 404 if the terminated "
         "postcode is not found."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def lookup_terminated_postcode(
@@ -778,6 +857,12 @@ def lookup_terminated_postcode(
         "Returns the full Scottish Postcode Directory record for a Scottish postcode. Matches "
         "inputs regardless of case or spacing, e.g. AB10 1XG or ab101xg. Returns 404 if the "
         "postcode is not in the SPD, with a specific message if it exists in ONSPD only."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def lookup_scottish_postcode(

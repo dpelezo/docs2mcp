@@ -8,6 +8,7 @@ enum values cannot break the generated module.
 import json
 import re
 import unicodedata
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -18,7 +19,7 @@ from docs2mcp import __version__
 from docs2mcp.design import Tool, ToolParameter
 from docs2mcp.generate.plan import GenerationPlan
 from docs2mcp.generate.pycode import block, literal, string
-from docs2mcp.spec import AuthType, ParamType
+from docs2mcp.spec import AuthType, HttpMethod, ParamType
 
 MAX_RESULT_CHARS = 20_000
 _PARSER_PREFIX = "    parser = argparse.ArgumentParser(description="
@@ -36,6 +37,51 @@ _PYTHON_TYPES = {
 @dataclass(frozen=True)
 class RenderedServer:
     files: dict[str, str]
+
+
+@dataclass(frozen=True)
+class Hints:
+    """MCP tool annotations, from the HTTP methods a tool's routes use (no model involved).
+
+    Every hint is written out explicitly, so a client never falls back to the spec's
+    defaults. A tool that only reads is not destructive; a tool that writes is assumed
+    destructive, the spec's own default, because the docs rarely say whether a POST adds
+    or overwrites. Idempotent follows HTTP: GET, PUT and DELETE are, POST and PATCH are
+    not. Every generated tool calls an external API, so the world is open.
+    """
+
+    read_only: bool
+    destructive: bool
+    idempotent: bool
+    open_world: bool = True
+
+
+_READ = frozenset({HttpMethod.GET})
+_IDEMPOTENT = frozenset({HttpMethod.GET, HttpMethod.PUT, HttpMethod.DELETE})
+
+
+def hints(methods: Iterable[HttpMethod]) -> Hints:
+    used = set(methods)
+    read_only = bool(used) and used <= _READ
+    return Hints(
+        read_only=read_only,
+        destructive=not read_only,
+        idempotent=bool(used) and used <= _IDEMPOTENT,
+    )
+
+
+def _annotations(h: Hints) -> list[str]:
+    def flag(value: bool) -> str:
+        return "True" if value else "False"
+
+    return [
+        "    annotations=ToolAnnotations(",
+        f"        read_only_hint={flag(h.read_only)},",
+        f"        destructive_hint={flag(h.destructive)},",
+        f"        idempotent_hint={flag(h.idempotent)},",
+        f"        open_world_hint={flag(h.open_world)},",
+        "    ),",
+    ]
 
 
 def _ascii(text: str) -> str:
@@ -77,11 +123,12 @@ def _argument(parameter: ToolParameter, alias: str | None) -> str:
     return "\n".join(lines)
 
 
-def _tool_code(tool: Tool, aliases: dict[tuple[str, str], str]) -> str:
+def _tool_code(tool: Tool, aliases: dict[tuple[str, str], str], methods: list[HttpMethod]) -> str:
     head = [
         "@mcp.tool(",
         f"    name={literal(tool.name)},",
         f"    description={string(tool.description, 1, len('    description='))},",
+        *_annotations(hints(methods)),
         ")",
     ]
     if tool.parameters:
@@ -186,6 +233,7 @@ def render(plan: GenerationPlan) -> RenderedServer:
     environment.filters["toml"] = _toml_string
     base_url = str(plan.toolset.base_url).rstrip("/")
     aliases, alias_code = _aliases(plan.tools)
+    endpoints = plan.endpoints
     routes = {t.name: _routes(t, plan) for t in plan.tools}
     context = {
         "api": plan.toolset.api,
@@ -195,7 +243,10 @@ def render(plan: GenerationPlan) -> RenderedServer:
         "design": plan.toolset.design,
         "auth": _auth_context(plan),
         "tools": [_summary(t, plan) for t in plan.tools],
-        "tool_code": [_tool_code(t, aliases) for t in plan.tools],
+        "tool_code": [
+            _tool_code(t, aliases, [endpoints[r.endpoint].method for r in t.routes])
+            for t in plan.tools
+        ],
         "aliases": alias_code,
         "routes": block(routes, 0),
         "instructions": string(

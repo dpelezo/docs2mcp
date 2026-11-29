@@ -15,6 +15,7 @@ from urllib.parse import quote
 import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 BASE_URL = "https://pokeapi.co/api/v2"
@@ -1416,6 +1417,12 @@ def _measure(node: Any, path: str, found: list[tuple[int, Any, Any, str]]) -> in
         "Returns a berry by its ID or name. Omit id_or_name to get a paginated list of berries "
         "instead; page through the list with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def berry(
     id_or_name: str | None = Field(
@@ -1447,6 +1454,12 @@ def berry(
     description=(
         "Returns a berry firmness level by its ID or name. Omit id_or_name to get a paginated list "
         "of berry firmness levels instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def berry_firmness(
@@ -1480,6 +1493,12 @@ def berry_firmness(
         "Returns a berry flavor by its ID or name. Omit id_or_name to get a paginated list of "
         "berry flavors instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def berry_flavor(
     id_or_name: str | None = Field(
@@ -1511,6 +1530,12 @@ def berry_flavor(
     description=(
         "Returns a contest type by its ID or name. Omit id_or_name to get a paginated list of "
         "contest types instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def contest_type(
@@ -1544,6 +1569,12 @@ def contest_type(
         "Returns a contest effect by its ID. Omit id to get a paginated list of contest effects "
         "instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def contest_effect(
     id: int | None = Field(
@@ -1575,6 +1606,12 @@ def contest_effect(
     description=(
         "Returns a super contest effect by its ID. Omit id to get a paginated list of super "
         "contest effects instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def super_contest_effect(
@@ -1608,6 +1645,12 @@ def super_contest_effect(
         "Returns a currency by its ID or name. Omit id_or_name to get a paginated list of "
         "currencies instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def currency(
     id_or_name: str | None = Field(
@@ -1639,6 +1682,12 @@ def currency(
     description=(
         "Returns an encounter method by its ID or name. Omit id_or_name to get a paginated list of "
         "encounter methods instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def encounter_method(
@@ -1672,6 +1721,12 @@ def encounter_method(
         "Returns an encounter condition by its ID or name. Omit id_or_name to get a paginated list "
         "of encounter conditions instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def encounter_condition(
     id_or_name: str | None = Field(
@@ -1703,6 +1758,12 @@ def encounter_condition(
     description=(
         "Returns an encounter condition value by its ID or name. Omit id_or_name to get a "
         "paginated list of encounter condition values instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def encounter_condition_value(
@@ -1737,6 +1798,12 @@ def encounter_condition_value(
         "its ID. Omit id to get a paginated list of evolution chains instead; page with limit and "
         "offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def evolution_chain(
     id: int | None = Field(
@@ -1769,6 +1836,12 @@ def evolution_chain(
         "Returns an evolution trigger, the event or condition that causes evolution, by ID or "
         "name. Omit id_or_name to get a paginated list of evolution triggers instead; page with "
         "limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def evolution_trigger(
@@ -1803,6 +1876,12 @@ def evolution_trigger(
         "ID or name. Omit id_or_name to get a paginated list of evolution variables instead; page "
         "with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def evolution_variable(
     id_or_name: str | None = Field(
@@ -1836,6 +1915,12 @@ def evolution_variable(
         "introduced, by ID or name. Omit id_or_name to get a paginated list of generations "
         "instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def generation(
     id_or_name: str | None = Field(
@@ -1868,6 +1953,12 @@ def generation(
         "Returns a Pokédex, a catalogue of the Pokémon in a given region, by ID or name. Omit "
         "id_or_name to get a paginated list of Pokédexes instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def pokedex(
     id_or_name: str | None = Field(
@@ -1899,6 +1990,12 @@ def pokedex(
     description=(
         "Returns a version of the games, such as Red, Blue or Yellow, by ID or name. Omit "
         "id_or_name to get a paginated list of versions instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def version(
@@ -1933,6 +2030,12 @@ def version(
         "name. Omit id_or_name to get a paginated list of version groups instead; page with limit "
         "and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def version_group(
     id_or_name: str | None = Field(
@@ -1965,6 +2068,12 @@ def version_group(
         "Returns an item by ID or name. An item is an object in the games that the player can pick "
         "up, keep in the bag and use. Omit id_or_name to get a paginated list of items instead; "
         "page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def item(
@@ -1999,6 +2108,12 @@ def item(
         "items, such as usable in battle or consumable. Omit id_or_name to get a paginated list "
         "instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def item_attribute(
     id_or_name: str | None = Field(
@@ -2031,6 +2146,12 @@ def item_attribute(
         "Returns an item category by ID or name. Item categories determine where items are placed "
         "in the player's bag. Omit id_or_name to get a paginated list instead; page with limit and "
         "offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def item_category(
@@ -2065,6 +2186,12 @@ def item_category(
         "Fling when used with different items. Omit id_or_name to get a paginated list instead; "
         "page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def item_fling_effect(
     id_or_name: str | None = Field(
@@ -2097,6 +2224,12 @@ def item_fling_effect(
         "Returns item prices by ID or name. Purchase and sell prices of items across version "
         "groups and currencies. Omit id_or_name to get a paginated list instead; page with limit "
         "and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def item_price(
@@ -2131,6 +2264,12 @@ def item_price(
         "storing items by category. Omit id_or_name to get a paginated list instead; page with "
         "limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def item_pocket(
     id_or_name: str | None = Field(
@@ -2163,6 +2302,12 @@ def item_pocket(
         "Returns a location by ID or name. Locations are places that can be visited within the "
         "games, such as cities or routes. Omit id_or_name to get a paginated list instead; page "
         "with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def location(
@@ -2197,6 +2342,12 @@ def location(
         "with its own set of Pokémon encounters. Omit id_or_name to get a paginated list instead; "
         "page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def location_area(
     id_or_name: str | None = Field(
@@ -2228,6 +2379,12 @@ def location_area(
     description=(
         "Returns a Pal Park area by ID or name. Areas are used for grouping Pokémon encounters in "
         "Pal Park. Omit id_or_name to get a paginated list instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def pal_park_area(
@@ -2262,6 +2419,12 @@ def pal_park_area(
         "usually differing by the Pokémon species found in it. Omit id_or_name to get a paginated "
         "list instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def region(
     id_or_name: str | None = Field(
@@ -2295,6 +2458,12 @@ def region(
         "Pokémon, such as TMs and HMs. Omit id to get a paginated list of machines instead; page "
         "with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def machine(
     id: int | None = Field(
@@ -2326,6 +2495,12 @@ def machine(
     description=(
         "Returns a move by ID or name. Omit id_or_name to get a paginated list of moves instead; "
         "page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def move(
@@ -2359,6 +2534,12 @@ def move(
         "Returns a move ailment by ID or name. Omit id_or_name to get a paginated list of move "
         "ailments instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def move_ailment(
     id_or_name: str | None = Field(
@@ -2390,6 +2571,12 @@ def move_ailment(
     description=(
         "Returns a move battle style by ID or name. Omit id_or_name to get a paginated list of "
         "move battle styles instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def move_battle_style(
@@ -2423,6 +2610,12 @@ def move_battle_style(
         "Returns a move category by ID or name. Omit id_or_name to get a paginated list of move "
         "categories instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def move_category(
     id_or_name: str | None = Field(
@@ -2454,6 +2647,12 @@ def move_category(
     description=(
         "Returns a move damage class by ID or name. Omit id_or_name to get a paginated list of "
         "move damage classes instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def move_damage_class(
@@ -2487,6 +2686,12 @@ def move_damage_class(
         "Returns a move learn method by ID or name. Omit id_or_name to get a paginated list of "
         "move learn methods instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def move_learn_method(
     id_or_name: str | None = Field(
@@ -2518,6 +2723,12 @@ def move_learn_method(
     description=(
         "Returns a move target by ID or name. Omit id_or_name to get a paginated list of move "
         "targets instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def move_target(
@@ -2551,6 +2762,12 @@ def move_target(
         "Returns an ability by ID or name. Omit id_or_name to get a paginated list of abilities "
         "instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def ability(
     id_or_name: str | None = Field(
@@ -2582,6 +2799,12 @@ def ability(
     description=(
         "Returns a characteristic by its numeric ID. Omit id to get a paginated list of "
         "characteristics instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def characteristic(
@@ -2615,6 +2838,12 @@ def characteristic(
         "Returns an egg group by its ID or name. Omit id_or_name to get a paginated list of egg "
         "groups instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def egg_group(
     id_or_name: str | None = Field(
@@ -2646,6 +2875,12 @@ def egg_group(
     description=(
         "Returns a gender by its ID or name. Omit id_or_name to get a paginated list of genders "
         "instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def gender(
@@ -2679,6 +2914,12 @@ def gender(
         "Returns a growth rate by its ID or name. Omit id_or_name to get a paginated list of "
         "growth rates instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def growth_rate(
     id_or_name: str | None = Field(
@@ -2711,6 +2952,12 @@ def growth_rate(
         "Returns a nature by its ID or name. Omit id_or_name to get a paginated list of natures "
         "instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def nature(
     id_or_name: str | None = Field(
@@ -2742,6 +2989,12 @@ def nature(
     description=(
         "Returns a Pokeathlon stat by its ID or name. Omit id_or_name to get a paginated list of "
         "Pokeathlon stats instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def pokeathlon_stat(
@@ -2776,6 +3029,12 @@ def pokeathlon_stat(
         "instead; page with limit and offset. For the places a Pokémon can be encountered, use "
         "pokemon_encounters."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def pokemon(
     id_or_name: str | None = Field(
@@ -2808,6 +3067,12 @@ def pokemon(
         "Lists the location areas where a Pokémon can be encountered. Pass the Pokémon's ID or "
         "name."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def pokemon_encounters(
     id_or_name: str = Field(
@@ -2827,6 +3092,12 @@ def pokemon_encounters(
     description=(
         "Returns a Pokémon color used for sorting in a Pokédex, by ID or name. Omit id_or_name to "
         "get a paginated list instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def pokemon_color(
@@ -2860,6 +3131,12 @@ def pokemon_color(
         "Returns a Pokémon form, a cosmetic variation of a Pokémon, by ID or name. Omit id_or_name "
         "to get a paginated list instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def pokemon_form(
     id_or_name: str | None = Field(
@@ -2891,6 +3168,12 @@ def pokemon_form(
     description=(
         "Returns a Pokémon habitat, the terrain or area where Pokémon are found, by ID or name. "
         "Omit id_or_name to get a paginated list instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def pokemon_habitat(
@@ -2924,6 +3207,12 @@ def pokemon_habitat(
         "Returns a Pokémon shape used for sorting Pokémon in a Pokédex, by ID or name. Omit "
         "id_or_name to get a paginated list instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def pokemon_shape(
     id_or_name: str | None = Field(
@@ -2955,6 +3244,12 @@ def pokemon_shape(
     description=(
         "Returns a Pokémon species, the basis for one or more Pokémon varieties, by ID or name. "
         "Omit id_or_name to get a paginated list instead; page with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def pokemon_species(
@@ -2989,6 +3284,12 @@ def pokemon_species(
         "or name. Omit id_or_name to get a paginated list of stats instead; page with limit and "
         "offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def stat(
     id_or_name: str | None = Field(
@@ -3022,6 +3323,12 @@ def stat(
         "is super effective against, not very effective against, or ineffective against. Omit "
         "id_or_name to get a paginated list of types instead; page with limit and offset."
     ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
 )
 def type_(
     id_or_name: str | None = Field(
@@ -3054,6 +3361,12 @@ def type_(
         "Get a translation language by ID or name. Languages are used for translations of API "
         "resource information. Omit id_or_name to get a paginated list of languages instead; page "
         "with limit and offset."
+    ),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
     ),
 )
 def language(
