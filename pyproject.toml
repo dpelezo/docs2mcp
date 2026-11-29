@@ -1,6 +1,6 @@
 [project]
 name = "docs2mcp-cli"
-version = "0.1.0"
+version = "0.1.1"
 description = "Turn messy API docs into curated, task-shaped MCP servers, with an eval that measures whether agents do better."
 readme = "README.md"
 license = "MIT"
