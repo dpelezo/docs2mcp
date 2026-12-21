@@ -1,0 +1,18 @@
+# gitleaks: the default rules, plus one narrow exception.
+#
+# The saved postcodes.io documentation pages in tests/fixtures/docs/ are syntax-highlighted
+# with Prism, which wraps every JSON key and value in <span class="token property">... or
+# <span class="token string">.... The generic-api-key rule reads the word "token" there as a
+# secret's name and the field after it ("parliamentary_constituency_2024", "Midstocket/Rosemount")
+# as its value. postcodes.io needs no API key. Only matches that start with that markup are
+# ignored, so a real secret anywhere, fixtures included, is still reported.
+
+title = "docs2mcp"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Prism syntax-highlighting markup in saved documentation pages"
+regexTarget = "match"
+regexes = ['''^token (property|string)">"''']
