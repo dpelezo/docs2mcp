@@ -1,0 +1,31 @@
+# gitleaks: the default rules, plus one narrow exception.
+#
+# The saved postcodes.io documentation pages in tests/fixtures/docs/ are syntax-highlighted
+# with Prism, which wraps every JSON key and value in <span class="token property">... or
+# <span class="token string">.... The generic-api-key rule reads the word "token" there as a
+# secret's name and the field after it ("parliamentary_constituency_2024", "Midstocket/Rosemount")
+# as its value. postcodes.io needs no API key. A finding is ignored only when it is in those
+# saved pages AND its value is a plain field or place name, so a key-shaped value is still
+# reported, highlighted or not, fixtures included.
+
+title = "docs2mcp"
+
+[extend]
+useDefault = true
+
+# Extends the default generic-api-key rule with an exception that needs BOTH the path and the value.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Prism-highlighted JSON field and place names in saved documentation pages"
+condition = "AND" # the path AND the value must both fit
+paths = ['''^tests/fixtures/docs/''']
+regexTarget = "match"
+regexes = [
+  # a lowercase field name: letter-only words joined by _, optionally ending in a year,
+  # such as "parliamentary_constituency_2024" (a key's letters-and-digits mix never fits)
+  '''^token property">"[a-z]+(?:_[a-z]+)*(?:_(?:19|20)[0-9]{2})?"$''',
+  # capitalised place-name words, such as "Midstocket/Rosemount" or "Mid Essex"
+  '''^token string">"[A-Z][a-z]+(?:[ /'-][A-Z]?[a-z]+)*"$''',
+]
